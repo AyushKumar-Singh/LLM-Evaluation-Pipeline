@@ -1,0 +1,11 @@
+#! kustomization.yaml
+# Generated code, do not edit
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+    - ../../base
+patches:
+    - path: llm-eval-api-C:\Users\ayush\Desktop\LLM-Evaluation-Pipeline\input-data-persistentVolumeClaim.yaml
+    - path: llm-eval-api-C:\Users\ayush\Desktop\LLM-Evaluation-Pipeline\results-persistentVolumeClaim.yaml
+    - path: llm-eval-api-C:\Users\ayush\Desktop\LLM-Evaluation-Pipeline\storage-persistentVolumeClaim.yaml
+    - path: llm-eval-api-service.yaml

@@ -1,0 +1,64 @@
+#! llm-eval-api-deployment.yaml
+# Generated code, do not edit
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+    name: llm-eval-api
+    namespace: llm-evaluation-pipeline
+    labels:
+        com.docker.compose.project: llm-evaluation-pipeline
+        com.docker.compose.service: llm-eval-api
+spec:
+    replicas: 1
+    selector:
+        matchLabels:
+            com.docker.compose.project: llm-evaluation-pipeline
+            com.docker.compose.service: llm-eval-api
+    strategy:
+        type: Recreate
+    template:
+        metadata:
+            labels:
+                com.docker.compose.project: llm-evaluation-pipeline
+                com.docker.compose.service: llm-eval-api
+                com.docker.compose.network.default: "true"
+        spec:
+            restartPolicy: unless-stopped
+            containers:
+                - name: llm-eval-api
+                  image: llm-evaluation-pipeline-llm-eval-api
+                  imagePullPolicy: IfNotPresent
+                  env:
+                    - name: LOG_LEVEL
+                      value: "INFO"
+                    - name: PYTHONUNBUFFERED
+                      value: "1"
+                  livenessProbe:
+                    exec:
+                        command: ['curl -f http://localhost:8000/health']
+                    periodSeconds: 30
+                    initialDelaySeconds: 60
+                    timeoutSeconds: 10
+                    failureThreshold: 3
+                  ports:
+                    - name: llm-eval-a-8000
+                      containerPort: 8000
+                  volumeMounts:
+                    - name: app-input-data
+                      mountPath: /app/input-data
+                      readOnly: true
+                    - name: app-results
+                      mountPath: /app/results
+                    - name: app-storage
+                      mountPath: /app/storage
+            volumes:
+                - name: app-input-data
+                  hostPath:
+                    path: C:\Users\ayush\Desktop\LLM-Evaluation-Pipeline\input-data
+                  readOnly: true
+                - name: app-results
+                  hostPath:
+                    path: C:\Users\ayush\Desktop\LLM-Evaluation-Pipeline\results
+                - name: app-storage
+                  hostPath:
+                    path: C:\Users\ayush\Desktop\LLM-Evaluation-Pipeline\storage

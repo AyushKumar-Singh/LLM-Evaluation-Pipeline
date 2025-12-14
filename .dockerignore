@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+*.egg
+
+# Virtual Environments
+venv/
+env/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+
+# Git
+.git/
+.gitignore
+
+# ML Models (downloaded at runtime, not needed in image)
+.cache/
+models/
+
+# Storage (generated at runtime)
+storage/metrics.db
+storage/logs/
+
+# Results
+results/
+
+# Documentation not needed in container
+*.md
+!README.md
+
+# Report
+report.md
+
+# Environment files
+.env
+.env.local
+*.local
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Test files
+tests/
+*.test.py
+
+# Logs
+*.log

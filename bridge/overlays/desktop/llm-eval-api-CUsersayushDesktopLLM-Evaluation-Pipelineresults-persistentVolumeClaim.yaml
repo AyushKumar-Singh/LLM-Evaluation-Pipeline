@@ -1,0 +1,9 @@
+#! llm-eval-api-C:\Users\ayush\Desktop\LLM-Evaluation-Pipeline\results-persistentVolumeClaim.yaml
+# Generated code, do not edit
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+    name: llm-eval-api-c--users-ayush-desktop-llm-evaluation-pipeline-results
+    namespace: llm-evaluation-pipeline
+spec:
+    storageClassName: "hostpath" # see docker/desktop-storage-provisioner

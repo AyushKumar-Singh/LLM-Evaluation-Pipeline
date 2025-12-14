@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  # Main evaluation API service
+  llm-eval-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: llm-eval-api
+    ports:
+      - "8000:8000"
+    volumes:
+      # Mount input data for evaluation
+      - ./input-data:/app/input-data:ro
+      # Mount results directory for output
+      - ./results:/app/results
+      # Mount storage for metrics persistence
+      - ./storage:/app/storage
+    environment:
+      - PYTHONUNBUFFERED=1
+      - LOG_LEVEL=INFO
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:8000/health" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    restart: unless-stopped
+
+  # Optional: Ollama for local LLM inference
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    # Uncomment for GPU support (NVIDIA)
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+    profiles:
+      - with-ollama # Only starts when using: docker compose --profile with-ollama up
+
+volumes:
+  ollama_data:

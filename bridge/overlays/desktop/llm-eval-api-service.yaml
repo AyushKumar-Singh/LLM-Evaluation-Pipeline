@@ -1,0 +1,11 @@
+# check if there is at least one published port
+
+#! llm-eval-api-service.yaml
+# Generated code, do not edit
+apiVersion: v1
+kind: Service
+metadata:
+    name: llm-eval-api-published
+    namespace: llm-evaluation-pipeline
+spec:
+    type: LoadBalancer

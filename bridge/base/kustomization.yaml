@@ -1,0 +1,13 @@
+#! kustomization.yaml
+# Generated code, do not edit
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+    - 0-llm-evaluation-pipeline-namespace.yaml
+    - default-network-policy.yaml
+    - llm-eval-api-C:\Users\ayush\Desktop\LLM-Evaluation-Pipeline\input-data-persistentVolumeClaim.yaml
+    - llm-eval-api-C:\Users\ayush\Desktop\LLM-Evaluation-Pipeline\results-persistentVolumeClaim.yaml
+    - llm-eval-api-C:\Users\ayush\Desktop\LLM-Evaluation-Pipeline\storage-persistentVolumeClaim.yaml
+    - llm-eval-api-deployment.yaml
+    - llm-eval-api-expose.yaml
+    - llm-eval-api-service.yaml

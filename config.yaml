@@ -1,0 +1,44 @@
+# LLM Evaluation Pipeline Configuration
+
+# Server settings
+server:
+  host: "0.0.0.0"
+  port: 8000
+
+# LLM settings (Ollama)
+llm:
+  provider: "ollama"
+  base_url: "http://localhost:11434"
+  model: "llama3.1:8b"
+  fallback_model: "mistral"
+  timeout: 60
+
+# Embedding model
+embeddings:
+  model: "sentence-transformers/all-MiniLM-L6-v2"
+  batch_size: 32
+
+# NLI model for hallucination detection
+nli:
+  model: "facebook/bart-large-mnli"
+  batch_size: 8
+  contradiction_threshold: 0.7
+
+# Cost estimation (fake pricing for local)
+cost:
+  input_tokens_per_million: 0.0
+  output_tokens_per_million: 0.0
+
+# Storage
+storage:
+  database: "storage/metrics.db"
+  logs_dir: "storage/logs"
+
+# Evaluation thresholds
+thresholds:
+  relevance:
+    low: 0.4
+    medium: 0.7
+  hallucination:
+    low: 0.2
+    medium: 0.5

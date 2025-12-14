@@ -1,0 +1,21 @@
+# check if there is at least one published port
+
+#! llm-eval-api-service.yaml
+# Generated code, do not edit
+apiVersion: v1
+kind: Service
+metadata:
+    name: llm-eval-api-published
+    namespace: llm-evaluation-pipeline
+    labels:
+        com.docker.compose.project: llm-evaluation-pipeline
+        com.docker.compose.service: llm-eval-api
+spec:
+    selector:
+        com.docker.compose.project: llm-evaluation-pipeline
+        com.docker.compose.service: llm-eval-api
+    ports:
+        - name: llm-eval-a-8000
+          port: 8000
+          protocol: TCP
+          targetPort: llm-eval-a-8000
